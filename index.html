@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domo Agent Swarm</title>
+
+  <!-- Google Fonts – Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Free (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Marked.js – lightweight Markdown → HTML renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- DOMPurify – sanitize AI-generated HTML -->
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="app-root">
+
+  <!-- ======== HEADER ======== -->
+  <header class="app-header">
+    <div class="app-header__brand">
+      <div class="app-header__logo"><i class="fa-solid fa-robot"></i></div>
+      <div>
+        <div class="app-header__title">Domo Agent Swarm</div>
+        <div class="app-header__subtitle">Multi-Agent AI Analytics Platform</div>
+      </div>
+    </div>
+    <div class="app-header__status">
+      <span class="status-dot"></span>
+      <span id="header-status-text">Ready</span>
+    </div>
+  </header>
+
+  <!-- ======== SIDEBAR ======== -->
+  <aside class="app-sidebar">
+
+    <!-- Connected Datasets -->
+    <section class="sidebar-section">
+      <div class="sidebar-section__title">
+        <i class="fa-solid fa-database"></i> Connected Datasets
+      </div>
+      <div id="dataset-list" class="dataset-list">
+        <!-- Populated by app.js from manifest -->
+        <div class="dataset-empty">
+          <i class="fa-solid fa-plug-circle-xmark"></i>
+          Loading datasets from manifest…
+        </div>
+      </div>
+    </section>
+
+    <!-- Agent Selector -->
+    <section class="sidebar-section" style="flex:1;">
+      <div class="sidebar-section__title">
+        <i class="fa-solid fa-users-gear"></i> Select Agents
+      </div>
+
+      <div class="agent-selector">
+        <i class="fa-solid fa-magnifying-glass agent-selector__search-icon"></i>
+        <input
+          type="text"
+          id="agent-search"
+          class="agent-selector__search"
+          placeholder="Filter agents…"
+          autocomplete="off"
+        >
+      </div>
+
+      <div id="agent-list" class="agent-list">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div id="selected-agents-summary" class="selected-agents-summary hidden">
+        <span><strong id="selected-count">0</strong> agent(s) selected</span>
+        <button class="btn-clear-agents" id="btn-clear-agents" title="Clear all">
+          <i class="fa-solid fa-xmark"></i> Clear
+        </button>
+      </div>
+    </section>
+
+    <!-- Agent Detail (last selected) -->
+    <section id="agent-detail-section" class="agent-detail-panel hidden">
+      <div id="agent-detail-card" class="agent-detail-card"></div>
+    </section>
+
+  </aside>
+
+  <!-- ======== MAIN CONTENT ======== -->
+  <main class="app-main">
+
+    <!-- Query Bar -->
+    <div class="query-bar">
+      <div class="query-bar__inner">
+        <div class="query-bar__input-wrap">
+          <textarea
+            id="query-input"
+            class="query-bar__textarea"
+            placeholder="Ask your agents a question or describe a task…"
+            rows="2"
+          ></textarea>
+        </div>
+        <div class="query-bar__actions">
+          <button id="btn-run" class="btn btn-primary" disabled>
+            <i class="fa-solid fa-paper-plane"></i> Run
+          </button>
+          <button id="btn-clear" class="btn btn-secondary">
+            <i class="fa-solid fa-broom"></i> Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Area -->
+    <div id="results-area" class="results-area">
+      <div class="results-empty">
+        <div class="results-empty__icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div class="results-empty__title">Select agents &amp; ask a question</div>
+        <div class="results-empty__desc">
+          Choose one or more specialist agents from the sidebar, type your query,
+          and hit <strong>Run</strong>. The Orchestrator will coordinate multi-agent
+          workflows automatically.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="app-footer">
+    <span>Domo Agent Swarm v1.0 &mdash; Powered by Domo AI</span>
+    <span id="footer-info"></span>
+  </footer>
+
+</div>
+
+<!-- ======== LOADING OVERLAY ======== -->
+<div id="loading-overlay" class="loading-overlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <div id="loading-text" class="loading-card__text">Processing…</div>
+    <div id="loading-sub" class="loading-card__sub"></div>
+  </div>
+</div>
+
+<!-- Toast container for notifications -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Domo.js – provided by Domo runtime in Pro Code apps -->
+<script src="domo.js"></script>
+
+<!-- App Logic -->
+<script src="app.js"></script>
+
+</body>
+</html>
